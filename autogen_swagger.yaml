@@ -1,0 +1,904 @@
+openapi: 3.0.0
+info:
+  version: 1.0.0
+  title: Hivemindd search API
+  description: API for managing search in the Hivemindd system
+paths:
+  /service/api/search/v1/health:
+    get:
+      operationId: Health
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                    type: object
+  /service/api/search/v1/all:
+    get:
+      operationId: SearchAll
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - properties:
+                      data:
+                        $ref: '#/components/schemas/SearchResultConsolidated'
+                    type: object
+  /service/api/search/v1/posts:
+    post:
+      operationId: SearchPosts
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostSearchFilter'
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 3
+        - name: offset
+          in: query
+          description: offset array of responses
+          required: true
+          schema:
+            type: integer
+            minimum: 0
+        - name: limit
+          in: query
+          description: limit array of responses
+          required: true
+          schema:
+            type: integer
+            maximum: 100
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/PostResponse'
+                type: object
+  /service/api/search/v1/experts:
+    post:
+      operationId: SearchExperts
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExpertSearchFilter'
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 3
+        - name: offset
+          in: query
+          description: offset array of responses
+          required: true
+          schema:
+            type: integer
+            minimum: 0
+        - name: limit
+          in: query
+          description: limit array of responses
+          required: true
+          schema:
+            type: integer
+            maximum: 100
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/ExpertResponse'
+                type: object
+  /service/api/search/v1/experts-short:
+    get:
+      operationId: SearchExpertsShort
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/BasicExpertDetails'
+                type: object
+  /service/api/search/v1/hives-short:
+    get:
+      operationId: SearchHivesShort
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/BasicHiveDetails'
+                type: object
+  /service/api/search/v1/honeycombs-short:
+    get:
+      operationId: SearchHoneycombsShort
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/HoneycombShortResponse'
+                type: object
+  /service/api/search/v1/hives:
+    post:
+      operationId: SearchHives
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HiveSearchFilter'
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 3
+        - name: offset
+          in: query
+          description: offset array of responses
+          required: true
+          schema:
+            type: integer
+            minimum: 0
+        - name: limit
+          in: query
+          description: limit array of responses
+          required: true
+          schema:
+            type: integer
+            maximum: 100
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/HiveResponse'
+                type: object
+  /service/api/search/v1/honeycombs:
+    post:
+      operationId: SearchHoneycombs
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HoneycombsSearchFilter'
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 3
+        - name: offset
+          in: query
+          description: offset array of responses
+          required: true
+          schema:
+            type: integer
+            minimum: 0
+        - name: limit
+          in: query
+          description: limit array of responses
+          required: true
+          schema:
+            type: integer
+            maximum: 100
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/HoneycombResponse'
+                type: object
+  /service/api/search/v1/posts/hives:
+    get:
+      operationId: SearchHivesWithMatchingPosts
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: hive_name
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          description: limit array of responses
+          required: true
+          style: form
+          min: 0
+          max: 50
+          schema:
+            type: integer
+        - name: offset
+          in: query
+          description: offset array of responses
+          required: true
+          style: form
+          min: 0
+          schema:
+            type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/BasicHiveDetails'
+  /service/api/search/v1/posts/honeycombs:
+    get:
+      operationId: SearchHoneycombsWithMatchingPosts
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: honeycomb_name
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          description: limit array of responses
+          required: true
+          style: form
+          min: 0
+          max: 50
+          schema:
+            type: integer
+        - name: offset
+          in: query
+          description: offset array of responses
+          required: true
+          style: form
+          min: 0
+          schema:
+            type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/HoneycombShortResponse'
+  /service/api/search/v1/posts/users:
+    get:
+      operationId: SearchUsersWithMatchingPosts
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: user_name
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          description: limit array of responses
+          required: true
+          style: form
+          min: 0
+          max: 50
+          schema:
+            type: integer
+        - name: offset
+          in: query
+          description: offset array of responses
+          required: true
+          style: form
+          min: 0
+          schema:
+            type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/ShortUserProfileResponse'
+  /service/api/search/v1/experts/skills:
+    get:
+      operationId: SearchExpertsWithMatchingSkills
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: skill_name
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          description: limit array of responses
+          required: true
+          style: form
+          min: 0
+          max: 50
+          schema:
+            type: integer
+        - name: offset
+          in: query
+          description: offset array of responses
+          required: true
+          style: form
+          min: 0
+          schema:
+            type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/SkillResponse'
+  /service/api/search/v1/experts/cities:
+    get:
+      operationId: SearchExpertsWithMatchingCities
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: city_name
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: in_usa_only
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+        - name: limit
+          in: query
+          description: limit array of responses
+          required: true
+          style: form
+          min: 0
+          max: 50
+          schema:
+            type: integer
+        - name: offset
+          in: query
+          description: offset array of responses
+          required: true
+          style: form
+          min: 0
+          schema:
+            type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - properties:
+                      data:
+                        type: array
+                        items:
+                          type: string
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Response:
+      type: object
+      required:
+        - status
+        - data
+        - message
+        - error
+      properties:
+        status:
+          type: integer
+        code:
+          type: integer
+        data: {}
+        error:
+          type: boolean
+        message:
+          type: string
+        totalCount:
+          type: integer
+    PostResponse:
+      type: object
+      required:
+        - documentID
+        - postType
+        - title
+        - description
+        - honeyCombs
+        - isFollowing
+        - isCreator
+        - isLiked
+        - isSaved
+        - createdAt
+        - likesCount
+        - commentsCount
+      properties:
+        documentID:
+          type: string
+        postType:
+          type: string
+          enum:
+            - hive_post
+            - expert_post
+        title:
+          type: string
+        description:
+          type: string
+        honeyCombs:
+          type: array
+          items:
+            $ref: '#/components/schemas/HoneycombShortResponse'
+        hiveID:
+          type: string
+          nullable: true
+          description: Only for hive posts
+        hiveName:
+          type: string
+          nullable: true
+          description: Only for hive posts
+        author:
+          $ref: '#/components/schemas/ExpertProfileResponse'
+          nullable: true
+          description: Only for expert posts
+        isFollowing:
+          type: boolean
+        isCreator:
+          type: boolean
+        isLiked:
+          type: boolean
+        isSaved:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        likesCount:
+          type: integer
+        commentsCount:
+          type: integer
+    ExpertResponse:
+      type: object
+      required:
+        - expertID
+        - firstName
+        - lastName
+        - username
+        - avatar
+        - title
+        - bio
+        - city
+        - country
+        - skills
+        - onboardingStatus
+        - isAvailable
+        - isFollowing
+        - isOwnProfile
+      properties:
+        expertID:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        username:
+          type: string
+        avatar:
+          type: string
+        title:
+          type: string
+        bio:
+          type: string
+        city:
+          type: string
+        country:
+          type: string
+        skills:
+          type: array
+          items:
+            type: string
+        onboardingStatus:
+          type: string
+          enum:
+            - verified
+            - engaged
+        isAvailable:
+          type: boolean
+        isFollowing:
+          type: boolean
+        isOwnProfile:
+          type: boolean
+    HiveResponse:
+      type: object
+      required:
+        - hiveID
+        - name
+        - description
+        - avatar
+        - memberCount
+        - isFollowing
+      properties:
+        hiveID:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        avatar:
+          type: string
+        memberCount:
+          type: integer
+        isFollowing:
+          type: boolean
+    HoneycombResponse:
+      type: object
+      required:
+        - honeycombID
+        - name
+        - postCount
+      properties:
+        honeycombID:
+          type: string
+        name:
+          type: string
+        postCount:
+          type: integer
+    SearchResultConsolidated:
+      type: object
+      required:
+        - experts
+        - hives
+        - honeycombs
+      properties:
+        experts:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExpertShortResponse'
+        hives:
+          type: array
+          items:
+            $ref: '#/components/schemas/HiveShortResponse'
+        honeycombs:
+          type: array
+          items:
+            $ref: '#/components/schemas/HoneycombShortResponse'
+    HoneycombShortResponse:
+      type: object
+      required:
+        - documentId
+        - name
+      properties:
+        documentId:
+          type: string
+        name:
+          type: string
+    ExpertProfileResponse:
+      type: object
+      required:
+        - authorID
+        - firstName
+        - lastName
+        - username
+        - avatar
+      properties:
+        authorID:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        username:
+          type: string
+        avatar:
+          type: string
+    ExpertShortResponse:
+      type: object
+      required:
+        - expertID
+        - firstName
+        - lastName
+        - username
+        - avatar
+      properties:
+        expertID:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        username:
+          type: string
+        avatar:
+          type: string
+    HiveShortResponse:
+      type: object
+      required:
+        - hiveID
+        - name
+        - avatar
+      properties:
+        hiveID:
+          type: string
+        name:
+          type: string
+        avatar:
+          type: string
+    BasicExpertDetails:
+      type: object
+      required:
+        - expertID
+        - firstName
+        - lastName
+        - username
+        - avatar
+        - city
+        - country
+        - bio
+        - isFollowing
+        - isOwnProfile
+      properties:
+        expertID:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        username:
+          type: string
+        avatar:
+          type: string
+        city:
+          type: string
+        country:
+          type: string
+        bio:
+          type: string
+        isFollowing:
+          type: boolean
+        isOwnProfile:
+          type: boolean
+    BasicHiveDetails:
+      type: object
+      required:
+        - hiveID
+        - name
+      properties:
+        hiveID:
+          type: string
+        name:
+          type: string
+    HiveSearchFilter:
+      type: object
+      required: []
+      properties:
+        minMembers:
+          type: integer
+          minimum: 0
+        maxMembers:
+          type: integer
+          maximum: 15000000
+    HoneycombsSearchFilter:
+      type: object
+      required: []
+      properties:
+        minPosts:
+          type: integer
+          minimum: 0
+        maxPosts:
+          type: integer
+          maximum: 3000000
+    PostSearchFilter:
+      type: object
+      required: []
+      properties:
+        postedDate:
+          type: string
+          enum:
+            - last 24 hours
+            - this week
+            - this month
+        postType:
+          type: string
+        postedIn:
+          type: array
+          items:
+            type: string
+        postedBy:
+          type: array
+          items:
+            type: string
+        honeycombs:
+          type: array
+          items:
+            type: string
+    ShortUserProfileResponse:
+      type: object
+      required:
+        - userID
+        - firstName
+        - lastName
+        - username
+      properties:
+        userID:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        username:
+          type: string
+    SkillResponse:
+      type: object
+      required:
+        - skillID
+        - skillName
+      properties:
+        skillID:
+          type: string
+        skillName:
+          type: string
+    ExpertSearchFilter:
+      type: object
+      required: []
+      properties:
+        isUSOnly:
+          type: boolean
+        cities:
+          type: array
+          items:
+            type: string
+        availabileNow:
+          type: boolean
+        verifiedExpert:
+          type: boolean
+        skills:
+          type: array
+          items:
+            type: string

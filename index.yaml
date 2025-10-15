@@ -1,0 +1,51 @@
+openapi: "3.0.0"
+info:
+  version: 1.0.0
+  title: Hivemindd search API
+  description: API for managing search in the Hivemindd system
+paths:
+  $ref: "./swagger/paths/index.yaml"
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Response:
+      $ref: "./swagger/components/common.yaml#/components/schemas/Response"
+    PostResponse:
+      $ref: "./swagger/components/search.yaml#/components/schemas/PostResponse"
+    ExpertResponse:
+      $ref: "./swagger/components/search.yaml#/components/schemas/ExpertResponse"
+    HiveResponse:
+      $ref: "./swagger/components/search.yaml#/components/schemas/HiveResponse"
+    HoneycombResponse:
+      $ref: "./swagger/components/search.yaml#/components/schemas/HoneycombResponse"
+    SearchResultConsolidated:
+      $ref: "./swagger/components/search.yaml#/components/schemas/SearchResultConsolidated"
+    HoneycombShortResponse:
+      $ref: "./swagger/components/search.yaml#/components/schemas/HoneycombShortResponse"
+    ExpertProfileResponse:
+      $ref: "./swagger/components/search.yaml#/components/schemas/ExpertProfileResponse"
+    ExpertShortResponse:
+      $ref: "./swagger/components/search.yaml#/components/schemas/ExpertShortResponse"
+    HiveShortResponse:
+      $ref: "./swagger/components/search.yaml#/components/schemas/HiveShortResponse"
+    BasicExpertDetails:
+      $ref: "./swagger/components/search.yaml#/components/schemas/BasicExpertDetails"
+    BasicHiveDetails:
+      $ref: "./swagger/components/search.yaml#/components/schemas/BasicHiveDetails"
+    HiveSearchFilter:
+      $ref: "./swagger/components/search.yaml#/components/schemas/HiveSearchFilter"
+    HoneycombsSearchFilter:
+      $ref: "./swagger/components/search.yaml#/components/schemas/HoneycombsSearchFilter"
+    PostSearchFilter:
+      $ref: "./swagger/components/search.yaml#/components/schemas/PostSearchFilter"
+    ShortUserProfileResponse:
+      $ref: "./swagger/components/search.yaml#/components/schemas/ShortUserProfileResponse"
+    SkillResponse:
+      $ref: "./swagger/components/search.yaml#/components/schemas/SkillResponse"
+    ExpertSearchFilter:
+      $ref: "./swagger/components/search.yaml#/components/schemas/ExpertSearchFilter"

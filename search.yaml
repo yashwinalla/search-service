@@ -1,0 +1,516 @@
+/service/api/search/v1/health:
+  get:
+    operationId: Health
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/components/schemas/Response"
+                  type: object
+/service/api/search/v1/all:
+  get:
+    operationId: SearchAll
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: query
+        in: query
+        required: true
+        schema:
+          type: string
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/components/schemas/Response"
+                - properties:
+                    data:
+                        $ref: "../components/search.yaml#/components/schemas/SearchResultConsolidated"
+                  type: object
+/service/api/search/v1/posts:
+  post:
+    operationId: SearchPosts
+    security:
+      - BearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../components/search.yaml#/components/schemas/PostSearchFilter"
+    parameters:
+      - name: query
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 3
+      - name: offset
+        in: query
+        description: offset array of responses
+        required: true
+        schema:
+          type: integer
+          minimum: 0
+      - name: limit
+        in: query
+        description: limit array of responses
+        required: true
+        schema:
+          type: integer
+          maximum: 100
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/components/schemas/Response"
+                - properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: "../components/search.yaml#/components/schemas/PostResponse"
+              type: object
+/service/api/search/v1/experts:
+  post:
+    operationId: SearchExperts
+    security:
+      - BearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../components/search.yaml#/components/schemas/ExpertSearchFilter"
+    parameters:
+      - name: query
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 3
+      - name: offset
+        in: query
+        description: offset array of responses
+        required: true
+        schema:
+          type: integer
+          minimum: 0
+      - name: limit
+        in: query
+        description: limit array of responses
+        required: true
+        schema:
+          type: integer
+          maximum: 100
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/components/schemas/Response"
+                - properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: "../components/search.yaml#/components/schemas/ExpertResponse"
+              type: object
+/service/api/search/v1/experts-short:
+  get:
+    operationId: SearchExpertsShort
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: query
+        in: query
+        required: true
+        schema:
+          type: string
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/components/schemas/Response"
+                - properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: "../components/search.yaml#/components/schemas/BasicExpertDetails"
+              type: object
+/service/api/search/v1/hives-short:
+  get:
+    operationId: SearchHivesShort
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: query
+        in: query
+        required: true
+        schema:
+          type: string
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/components/schemas/Response"
+                - properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: "../components/search.yaml#/components/schemas/BasicHiveDetails"
+              type: object
+/service/api/search/v1/honeycombs-short:
+  get:
+    operationId: SearchHoneycombsShort
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: query
+        in: query
+        required: true
+        schema:
+          type: string
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/components/schemas/Response"
+                - properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: "../components/search.yaml#/components/schemas/HoneycombShortResponse"
+              type: object
+/service/api/search/v1/hives:
+  post:
+    operationId: SearchHives
+    security:
+      - BearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../components/search.yaml#/components/schemas/HiveSearchFilter"
+    parameters:
+      - name: query
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 3
+      - name: offset
+        in: query
+        description: offset array of responses
+        required: true
+        schema:
+          type: integer
+          minimum: 0
+      - name: limit
+        in: query
+        description: limit array of responses
+        required: true
+        schema:
+          type: integer
+          maximum: 100
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/components/schemas/Response"
+                - properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: "../components/search.yaml#/components/schemas/HiveResponse"
+              type: object
+/service/api/search/v1/honeycombs:
+  post:
+    operationId: SearchHoneycombs
+    security:
+      - BearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../components/search.yaml#/components/schemas/HoneycombsSearchFilter"
+    parameters:
+      - name: query
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 3
+      - name: offset
+        in: query
+        description: offset array of responses
+        required: true
+        schema:
+          type: integer
+          minimum: 0
+      - name: limit
+        in: query
+        description: limit array of responses
+        required: true
+        schema:
+          type: integer
+          maximum: 100
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/components/schemas/Response"
+                - properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: "../components/search.yaml#/components/schemas/HoneycombResponse"
+              type: object
+/service/api/search/v1/posts/hives:
+  get:
+    operationId: SearchHivesWithMatchingPosts
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: query
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: hive_name
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        description: limit array of responses
+        required: true
+        style: form
+        min: 0
+        max: 50
+        schema:
+          type: integer
+      - name: offset
+        in: query
+        description: offset array of responses
+        required: true
+        style: form
+        min: 0
+        schema:
+          type: integer
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/components/schemas/Response"
+                - properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: "../components/search.yaml#/components/schemas/BasicHiveDetails"
+/service/api/search/v1/posts/honeycombs:
+  get:
+    operationId: SearchHoneycombsWithMatchingPosts
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: query
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: honeycomb_name
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        description: limit array of responses
+        required: true
+        style: form
+        min: 0
+        max: 50
+        schema:
+          type: integer
+      - name: offset
+        in: query
+        description: offset array of responses
+        required: true
+        style: form
+        min: 0
+        schema:
+          type: integer
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/components/schemas/Response"
+                - properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: "../components/search.yaml#/components/schemas/HoneycombShortResponse"
+/service/api/search/v1/posts/users:
+  get:
+    operationId: SearchUsersWithMatchingPosts
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: query
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: user_name
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        description: limit array of responses
+        required: true
+        style: form
+        min: 0
+        max: 50
+        schema:
+          type: integer
+      - name: offset
+        in: query
+        description: offset array of responses
+        required: true
+        style: form
+        min: 0
+        schema:
+          type: integer
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/components/schemas/Response"
+                - properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: "../components/search.yaml#/components/schemas/ShortUserProfileResponse"
+/service/api/search/v1/experts/skills:
+  get:
+    operationId: SearchExpertsWithMatchingSkills
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: query
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: skill_name
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        description: limit array of responses
+        required: true
+        style: form
+        min: 0
+        max: 50
+        schema:
+          type: integer
+      - name: offset
+        in: query
+        description: offset array of responses
+        required: true
+        style: form
+        min: 0
+        schema:
+          type: integer
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/components/schemas/Response"
+                - properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: "../components/search.yaml#/components/schemas/SkillResponse"
+/service/api/search/v1/experts/cities:
+  get:
+    operationId: SearchExpertsWithMatchingCities
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: query
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: city_name
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: in_usa_only
+        in: query
+        required: false
+        schema:
+          type: boolean
+          default: false
+      - name: limit
+        in: query
+        description: limit array of responses
+        required: true
+        style: form
+        min: 0
+        max: 50
+        schema:
+          type: integer
+      - name: offset
+        in: query
+        description: offset array of responses
+        required: true
+        style: form
+        min: 0
+        schema:
+          type: integer
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/components/schemas/Response"
+                - properties:
+                    data:
+                      type: array
+                      items:
+                        type: string
